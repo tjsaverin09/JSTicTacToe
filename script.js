@@ -5,6 +5,7 @@ let currentPlayer = 'X'
 let gameOver = false
 let board = new Array(9).fill(undefined)
 
+//Instead of looping over every square, we're using the forEach method to access every square
 allSquares.forEach((square, i) => {
     square.addEventListener('click', () => {
         if (square.innerHTML || gameOver) {
@@ -15,22 +16,28 @@ allSquares.forEach((square, i) => {
         board[i] = currentPlayer
 
         if (checkWin()) {
-            console.log('this runs')
             title.innerHTML = `${currentPlayer} Wins!`
-            gameOver = true;
-            return;
+            return gameOver = true;
         }
 
         if (checkDraw()) {
             title.innerHTML = 'Cat!'
-            gameOver = true;
-            return;
+            return gameOver = true;
         }
 
         currentPlayer = currentPlayer === 'X' ? 'O' : 'X'
         title.innerHTML = `${currentPlayer}'s Turn`
     } )
 })
+
+function restartGame() {
+    gameOver = false
+    title.innerHTML = `${currentPlayer}'s Turn`
+    allSquares.forEach(square => {
+        square.innerHTML = ''
+    })
+    board = new Array(9)
+}
 
 function checkDraw() {
    return board.every(symbol => {
